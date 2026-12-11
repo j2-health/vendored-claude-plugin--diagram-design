@@ -70,7 +70,9 @@ jobs:
 
   python39-compat:
     name: Python 3.9 Compatibility
-    runs-on: ubuntu-latest
+    # setup-python has no 3.9 build for the Ubuntu 26.04 image ubuntu-latest
+    # now points at, so pin the last image that has one.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
