@@ -1,5 +1,5 @@
 name: Bug report
-description: A diagram, script, or import path misbehaves — report it so we can fix it.
+description: A diagram, script, or export path misbehaves — report it so we can fix it.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -15,8 +15,6 @@ body:
       options:
         - A diagram example
         - Style guide / skin / linter
-        - draw.io import
-        - Mermaid import
         - Export (SVG / PNG)
         - Documentation
         - CI / tooling
@@ -55,8 +53,6 @@ body:
       options:
         - label: "`python3 scripts/test-lint-a11y.py`"
         - label: "`python3 scripts/lint-skin.py --all --baseline`"
-        - label: "`python3 scripts/verify-drawio-import.py`"
-        - label: "`python3 scripts/verify-mermaid-import.py`"
         - label: "I haven't run any gates"
   - type: textarea
     id: logs

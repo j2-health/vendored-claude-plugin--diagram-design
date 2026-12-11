@@ -20,10 +20,9 @@ fifteenth nearly did (#217); the sixteenth guards the ADR 0004 split:
    with the package metadata instead of becoming a second hand-maintained API.
 8. Every support path a strict skill bundler can extract from SKILL.md must be
    a literal file shipped inside the skill package.
-9. Import command surfaces must route to the visual-type taxonomy instead of
-   hardcoding a count that becomes stale when a type is added. README is the
-   same surface by another route — it carries the count in prose a user reads
-   before installing — so it is held to the same rule.
+9. README must route to the visual-type taxonomy instead of hardcoding a count
+   that becomes stale when a type is added — it carries the count in prose a
+   user reads before installing.
 10. The High-Level reproducibility checklist must agree with its canvas formula
    and retain sequential numbering.
 11. The canonical dark Line example must keep the dark-skin tokens and canvas.
@@ -41,7 +40,7 @@ fifteenth nearly did (#217); the sixteenth guards the ADR 0004 split:
    serif face, which Google Fonts also slices Cyrillic into, and the
    template's own font link must request it.
 15. Every surface that lists the size presets for selection — the SKILL.md
-   and README output-dial tables and the three import commands — must name
+   and README output-dial tables — must name
    exactly the presets in the output-spec.md size table, in its order.
 16. Every SKILL.md section the ADR 0004 split thinned must keep the exact link
    to each block it moved out, or that content ships unreachable.
@@ -77,14 +76,9 @@ DESCRIPTION_ALIASES = {
 DISCOVERY_HOOKS = ("lifecycle phase",)
 ROUTING_SURFACES = {
     Path("commands/export-diagram.md"): "references/export.md",
-    Path("commands/import-drawio.md"): "references/import-drawio.md",
-    Path("commands/import-mermaid.md"): "references/import-mermaid.md",
-    Path("commands/import-excalidraw.md"): "references/import-excalidraw.md",
     Path("commands/profile.md"): "references/profiles.md",
     Path("commands/doctor.md"): "references/doctor.md",
     Path("prompts/export-diagram.md"): "references/export.md",
-    Path("prompts/import-mermaid.md"): "references/import-mermaid.md",
-    Path("prompts/import-excalidraw.md"): "references/import-excalidraw.md",
     Path("prompts/profile.md"): "references/profiles.md",
     Path("prompts/doctor.md"): "references/doctor.md",
 }
@@ -94,9 +88,6 @@ SIZE_PRESET_TABLE_HEADING = "## 2. Size"
 SIZE_PRESET_SURFACES = {
     Path("skills/diagram-design/SKILL.md"): "| **Size** |",
     Path("README.md"): "| **Size** |",
-    Path("commands/import-drawio.md"): "- `--size` — any preset in `output-spec.md` §2:",
-    Path("commands/import-mermaid.md"): "- `--size` — any preset in `output-spec.md` §2:",
-    Path("commands/import-excalidraw.md"): "- `--size` — any preset in `output-spec.md` §2:",
 }
 FACTORY_MANIFEST = Path(".factory-plugin/plugin.json")
 FACTORY_MARKETPLACE = Path(".factory-plugin/marketplace.json")
@@ -114,9 +105,6 @@ SCANNER_VISIBLE_SUPPORT_REFERENCE = re.compile(
 REQUIRED_PACKAGED_RUNTIME_FILES = frozenset(
     {
         "scripts/self_check.py",
-        "scripts/drawio_extract.py",
-        "scripts/mermaid_extract.py",
-        "scripts/excalidraw_extract.py",
         "scripts/export_svg.py",
         "assets/template.html",
         "assets/template-dark.html",
@@ -560,8 +548,8 @@ def check_factory_install_surface(errors: list[str], root: Path) -> None:
 
 
 # A command that spells the type count out has to be edited by every PR that
-# adds a type, and is the one file such a PR has no reason to open. Both import
-# commands were left at 27 while the selection table moved on.
+# adds a type, and is the one file such a PR has no reason to open. The import
+# commands (since removed) were once left at 27 while the selection table moved on.
 # The phrasing varies, so match the count rather than the one sentence it went
 # stale in. Four forms carry it: the bare count standing in for the table
 # (`one of the 27`), a count attached to the taxonomy noun with room for
@@ -594,12 +582,7 @@ HARDCODED_COUNT_RE = re.compile(
     rf"|(?={_COUNT_SENTENCE})[^.!?\n]*?\ball\s+\d+\s+diagrams?\b",
     re.IGNORECASE,
 )
-COUNT_SURFACES = (
-    Path("commands/import-drawio.md"),
-    Path("commands/import-mermaid.md"),
-    Path("commands/import-excalidraw.md"),
-    Path("README.md"),
-)
+COUNT_SURFACES = (Path("README.md"),)
 
 
 def check_type_counts(errors: list[str], root: Path) -> None:

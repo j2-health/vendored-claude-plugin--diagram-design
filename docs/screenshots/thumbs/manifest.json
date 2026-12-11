@@ -124,15 +124,6 @@
       "thumb_sha256": "027ff242466734b821097272e2863438b3731a3d177a2bf7952023831d9b5e17"
     },
     {
-      "thumb": "import-drawio.webp",
-      "source": "docs/screenshots/import-drawio.png",
-      "source_sha256": "90512a3efe72afc9e95644ca30bb71606ecb8bc850b7d1d2bc740d0251f6a947",
-      "width": 1400,
-      "height": 876,
-      "quality": 90,
-      "thumb_sha256": "f71994af515640370076440f168623ef93e5b66dee30f56f0d630a3935bd6633"
-    },
-    {
       "thumb": "it-state.webp",
       "source": "docs/screenshots/it-state.png",
       "source_sha256": "e8cd7d4453118bfd10bd3dd875703d673c5f9eaef38d9c9fcdceca38e05ed428",
