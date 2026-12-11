@@ -53,7 +53,7 @@ GRID_WIDTH, GRID_QUALITY = 600, 82
 WIDE_WIDTH, WIDE_QUALITY = 1400, 90
 
 # Screenshots README renders as full-width figures rather than grid cells.
-WIDE = {"architecture.png", "loop.png", "import-drawio.png"}
+WIDE = {"architecture.png", "loop.png"}
 
 
 def target(name: str) -> tuple[int, int]:

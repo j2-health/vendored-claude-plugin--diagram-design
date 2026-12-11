@@ -1,6 +1,6 @@
-# Draw.io import output spec — format × size × detail × audience
+# Output spec — format × size × detail × audience
 
-Four dials decide what an imported diagram becomes. Set them **before** redrawing — they change the deliverable, layout, type ramp, node count, and wording, so retrofitting them afterwards means redrawing.
+Four dials decide what a diagram becomes when its source material (a system description, a document, a codebase) has to fit a destination. Set them **before** drawing — they change the deliverable, layout, type ramp, node count, and wording, so retrofitting them afterwards means redrawing.
 
 | Dial | Question it answers | Default |
 |---|---|---|

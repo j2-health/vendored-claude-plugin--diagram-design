@@ -17,7 +17,7 @@
 
 *New in 2.5.10: ten more layout grammars — Sankey, fishbone, Wardley map, kanban, user journey, deployment, dependency graph, UML class, story map, and database schema.*
 
-Editorial diagram types for Claude Code, Codex, Factory Droid, Pi, and Agent Skills-compatible hosts. Self-contained HTML + SVG. No shadows. No Mermaid slop. Semantic patterns describe behavior separately from layout, so a queue, policy trace, or trust boundary can use the nearest existing type without expanding the type count. Static HTML remains the default; optional motion is available for ordered explanations. The skill also redraws draw.io, Mermaid, or Excalidraw sources at a chosen format, size, and detail level.
+Editorial diagram types for Claude Code, Codex, Factory Droid, Pi, and Agent Skills-compatible hosts. Self-contained HTML + SVG. No shadows. No Mermaid slop. Semantic patterns describe behavior separately from layout, so a queue, policy trace, or trust boundary can use the nearest existing type without expanding the type count. Static HTML remains the default; optional motion is available for ordered explanations.
 
 No Figma. No generic rounded boxes. No 30-minute color-picking sessions.
 
@@ -143,7 +143,7 @@ copilot plugin marketplace add cathrynlavery/diagram-design
 copilot plugin install diagram-design@diagram-design
 ```
 
-Copilot installs the shared Diagram Design skill plus its doctor, export, import, and profile capabilities from the existing repository marketplace. Confirm discovery with `copilot skill list` (or `/skills` in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run `copilot plugin marketplace update diagram-design`, then `copilot plugin update diagram-design@diagram-design`.
+Copilot installs the shared Diagram Design skill plus its doctor, export, and profile capabilities from the existing repository marketplace. Confirm discovery with `copilot skill list` (or `/skills` in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run `copilot plugin marketplace update diagram-design`, then `copilot plugin update diagram-design@diagram-design`.
 
 **Factory Droid:**
 
@@ -162,7 +162,7 @@ Droid tracks Git plugins by commit rather than the manifest's display version. T
 pi install https://github.com/cathrynlavery/diagram-design
 ```
 
-Run `/reload` in an open Pi session. Pi makes the skill available for matching diagram requests; use `/skill:diagram-design` to invoke it explicitly. Pi also loads the `/export-diagram`, `/import-mermaid`, `/import-excalidraw`, `/profile`, and `/doctor` prompt templates. The unpinned Git install is intentional: Pi has no automatic package refresh, so run `pi update --extensions` to pull merged updates.
+Run `/reload` in an open Pi session. Pi makes the skill available for matching diagram requests; use `/skill:diagram-design` to invoke it explicitly. Pi also loads the `/export-diagram`, `/profile`, and `/doctor` prompt templates. The unpinned Git install is intentional: Pi has no automatic package refresh, so run `pi update --extensions` to pull merged updates.
 
 **Kiro:** Import the Agent Skill from the repository subdirectory URL:
 
@@ -282,7 +282,7 @@ xdg-open skills/diagram-design/assets/index.html  # Linux
 #  see skills/diagram-design/assets/example-sequence-oauth.html — not a full authorize-code handshake)
 ```
 
-Operator recipes for editable installs, first diagrams, brand setup, import, export, validation, Windows junctions, and reusable prompts live in [`docs/cookbook.md`](docs/cookbook.md).
+Operator recipes for editable installs, first diagrams, brand setup, export, validation, Windows junctions, and reusable prompts live in [`docs/cookbook.md`](docs/cookbook.md).
 
 Your agent will pick the right type, build the HTML, and save it. You can also start from a template directly:
 
@@ -300,32 +300,9 @@ Motion is optional and does not create another visual type. [`animation.md`](ski
 
 ---
 
-## Import from draw.io, Mermaid, or Excalidraw
+## Fit the output to where it's going
 
-Already have diagrams in draw.io / diagrams.net, Mermaid, or Excalidraw? Point the skill at the source and it **redraws** them — same content, this design system, at whatever the destination needs.
-
-[![Redrawn from a .drawio file](docs/screenshots/thumbs/import-drawio.webp)](docs/screenshots/import-drawio.png)
-
-*A 12-node draw.io file redrawn at `balanced` detail for a blog post. The source's six pastel fills became one accent; its hand-dragged coordinates became a 4px grid.*
-
-```
-/diagram-design:import-drawio platform.drawio
-/diagram-design:import-drawio platform.drawio --size=slide-16x9 --detail=simplified --audience=executive
-/diagram-design:import-drawio platform.drawio --detail=faithful --format=png --page=all
-/diagram-design:import-mermaid README.md --diagram=all
-/diagram-design:import-mermaid architecture.mmd --size=slide-16x9 --detail=simplified
-/diagram-design:import-excalidraw whiteboard.excalidraw --size=slide-16x9 --detail=simplified
-```
-
-Or just ask: *"redraw this drawio file for my deck"*, *"make this Mermaid block editorial"*, *"make this whiteboard sketch presentable"*, or *"この Mermaid をスライド用にきれいにして"*.
-
-Reads the common containers draw.io writes — `.drawio`, `.drawio.xml`, `.drawio.png` (embedded diagram), and `.drawio.svg` — including compressed payloads that look like base64 garbage in an editor.
-For Mermaid, it accepts `.mmd`, `.mermaid`, and one or more fenced `mermaid` blocks in Markdown.
-For Excalidraw, it accepts `.excalidraw` and `.excalidraw.json` scene files (not `.excalidraw.png`/`.excalidraw.svg` exports). It parses text only: no rendering, JavaScript, browser, network, or followed click targets.
-
-### The four dials
-
-The point isn't conversion, it's **fitting the output to where it's going**. Same source file, three different diagrams:
+The same subject makes a different diagram for a doc, a slide, and a social card. Four dials decide which:
 
 | Dial | Options | What it changes |
 |---|---|---|
@@ -334,7 +311,7 @@ The point isn't conversion, it's **fitting the output to where it's going**. Sam
 | **Detail** | `faithful` (≤24 nodes, zoned) · `balanced` (≤12) · `simplified` (≤7) | How much of the source survives, via a fixed degrade ladder — decorations, then duplicates, then leaf clusters, then infrastructure. |
 | **Audience** | `engineer` · `mixed` · `executive` | The *wording*, not the count. `Auth Service / JWT · RS256 · :8443` → `Auth Service / token check` → `Sign-in`. |
 
-Every import ends with a **fidelity ledger** — what got merged, collapsed, or dropped. You know the source; you'd notice anyway.
+Whenever the drawing is smaller than its source, the answer ends with a **fidelity ledger** — what got merged, collapsed, or dropped. You know the source; you'd notice anyway.
 
 ```
 Detail: balanced · 12 source nodes → 8 drawn
@@ -343,7 +320,7 @@ Dropped:   1 sticky note ("legacy path, to be retired") — unconnected in sourc
 Kept in full: the request path (Web/Mobile → Gateway → Orders → Postgres)
 ```
 
-What never carries over: source or renderer coordinates, source palette, source fonts, draw.io's diagonal connector spaghetti, Mermaid's automatic layout, or Excalidraw's hand-drawn geometry. What always does: components, relationships, grouping, and direction. See [`references/import-drawio.md`](skills/diagram-design/references/import-drawio.md), [`references/import-mermaid.md`](skills/diagram-design/references/import-mermaid.md), [`references/import-excalidraw.md`](skills/diagram-design/references/import-excalidraw.md), and [`references/output-spec.md`](skills/diagram-design/references/output-spec.md).
+See [`references/output-spec.md`](skills/diagram-design/references/output-spec.md).
 
 ---
 
@@ -399,15 +376,10 @@ diagram-design/
 ├── .factory-plugin/                 — Factory Droid marketplace + plugin manifest
 ├── commands/
 │   ├── export-diagram.md            — plugin export command
-│   ├── import-drawio.md             — plugin draw.io import command
-│   ├── import-mermaid.md            — plugin Mermaid import command
-│   ├── import-excalidraw.md         — plugin Excalidraw import command
 │   ├── profile.md                   — plugin client-profile command
 │   └── doctor.md                    — plugin environment diagnostics command
 ├── prompts/
 │   ├── export-diagram.md            — Pi `/export-diagram` prompt template
-│   ├── import-mermaid.md            — Pi Mermaid import prompt template
-│   ├── import-excalidraw.md         — Pi Excalidraw import prompt template
 │   ├── profile.md                   — Pi `/profile` prompt template
 │   └── doctor.md                    — Pi `/doctor` diagnostics prompt template
 ├── skills/
@@ -419,9 +391,6 @@ diagram-design/
 │       │   ├── animation.md         — optional motion + accessibility contract
 │       │   ├── onboarding.md        — the URL-to-tokens flow
 │       │   ├── profiles.md          — named client profiles + project markers
-│       │   ├── import-drawio.md     — draw.io redraw procedure
-│       │   ├── import-mermaid.md    — Mermaid redraw procedure
-│       │   ├── import-excalidraw.md — Excalidraw redraw procedure
 │       │   ├── output-spec.md       — format × size × detail level
 │       │   ├── export.md            — SVG / PNG export + sizing
 │       │   ├── export-registry.md   — block-metadata JSON sidecar export
@@ -455,9 +424,6 @@ diagram-design/
 │       │   ├── primitive-sketchy.md
 │       │   └── primitive-terminal.md
 │       ├── scripts/
-│       │   ├── drawio_extract.py    — draw.io → structured IR
-│       │   ├── mermaid_extract.py   — Mermaid → structured IR
-│       │   ├── excalidraw_extract.py — Excalidraw → structured IR
 │       │   └── self_check.py        — packaged output self-check (runs installed)
 │       └── assets/
 │           ├── index.html           — live gallery, tabbed
@@ -465,9 +431,6 @@ diagram-design/
 │           ├── example-<type>.html  — 3 variants per type
 │           ├── example-loop-terminal.html
 │           ├── example-quadrant-consultant.html
-│           ├── example-import-drawio.html
-│           ├── example-import-mermaid.html
-│           ├── example-import-excalidraw.html
 │           ├── example-policy-trace-animated.html
 │           └── example-sequence-oauth*.html
 ├── scripts/
@@ -486,13 +449,7 @@ diagram-design/
 │   ├── test-verify-sankey.py        — Sankey gate adversarial tests
 │   ├── verify-waterfall.py          — waterfall running-total + bridge gate
 │   ├── test-verify-waterfall.py     — waterfall gate adversarial tests
-│   ├── test-verify-docs-sync.py     — docs/routing-surface gate tests
-│   └── fixtures/
-│       ├── sample-flowchart.mmd
-│       ├── sample-readme-with-mermaid.md
-│       ├── sample-adversarial.mmd
-│       ├── sample-whiteboard.excalidraw
-│       └── sample-adversarial.excalidraw
+│   └── test-verify-docs-sync.py     — docs/routing-surface gate tests
 ├── docs/cookbook.md                 — operator recipes for editable installs and common tasks
 ├── docs/adr/                        — short records of settled design decisions
 ├── docs/screenshots/                — full-resolution images + source-digest manifest.json
@@ -508,15 +465,6 @@ The repository-wide check `python3 scripts/lint-skin.py --all --baseline` covers
 CI separately verifies semantic routing, animated-example structure, animated skin, every shipped motion asset, and adversarial mutations of the controller contract, reporting later gate outcomes even when an earlier gate fails. Semantic routing must pass `python3 scripts/verify-semantic-motion.py --markdown-only`; the animated example has a separate `--example-only` gate. Every shipped motion template/example must also pass `python3 scripts/verify-motion.py --shipped`.
 The linter's `a11y` category rejects diagram SVGs without a resolving accessible name,
 an empty or misplaced title/description, or unsafe bare `title` / `desc` IDs. It also pins the exact reviewed motion controller and rejects remote assets, CSS `@import`, non-fragment CSS `url()`, and executable attributes such as `onclick` or `srcdoc`.
-If you touch the draw.io import path, `python3 scripts/verify-drawio-import.py` must also pass —
-it drives the real extractor against `scripts/fixtures/sample-architecture.drawio` in all four
-container formats and checks the references stay in sync.
-If you touch the Mermaid import path, `python3 scripts/verify-mermaid-import.py` must also pass —
-it covers all supported grammars, multi-block Markdown, adversarial labels, trust-boundary
-behavior, resource caps, named failures, and reference/command wiring.
-If you touch the Excalidraw import path, `python3 scripts/verify-excalidraw-import.py` must also
-pass — it covers scene parsing, bound labels, groups and frames, adversarial labels,
-trust-boundary behavior, resource caps, named failures, and reference/command wiring.
 
 Label placement is gated geometrically: `python3 scripts/verify-geometry.py --all` fails CI when a label mask overlaps a node declared later in the document, because the node fill would clip the text at render time. `python3 scripts/test-verify-geometry.py` keeps that checker honest in both directions.
 Diagrams using the traceable block decomposition pattern get a structural gate on top of that: `python3 scripts/verify-block-registry.py --all` fails CI on a duplicate `data-block-id`, a `data-block-parent` that doesn't resolve to another block in the same file, a cycle in the parent chain, a blank `data-block-id`, or a missing or blank `data-block-name` — the same defects that would make `--registry`'s exported JSON (see [`export-registry.md`](skills/diagram-design/references/export-registry.md)) misrepresent the tree it claims to describe. `python3 scripts/test-verify-block-registry.py` keeps that checker honest in both directions.
@@ -578,9 +526,6 @@ At startup, the agent sees only the skill name and description. When a request m
 | "Add an editorial callout to this diagram" | `SKILL.md` + `references/primitive-annotation.md` |
 | "Give me a hand-drawn version" | `SKILL.md` + `references/primitive-sketchy.md` |
 | "Give me a terminal / CLI-window version" | `SKILL.md` + `references/primitive-terminal.md` |
-| "Redraw this .drawio file for my deck" | `SKILL.md` + `references/import-drawio.md` + `references/output-spec.md` + the chosen type's reference |
-| "Redraw this Mermaid block for my deck" | `SKILL.md` + `references/import-mermaid.md` + `references/output-spec.md` + the chosen type's reference |
-| "Redraw this Excalidraw sketch for my deck" | `SKILL.md` + `references/import-excalidraw.md` + `references/output-spec.md` + the chosen type's reference |
 | Routine static diagram-making (any visual type) | `SKILL.md` + that one type's reference, plus `references/primitives-core.md` or `references/layout-budget.md` only when it needs exact markup or a per-type budget row |
 
 No matter how many types exist, the agent only reads the one you need. Add a new type tomorrow and nothing else changes.
@@ -625,7 +570,7 @@ Before drawing, ask: *would a reader learn more from this than from a well-writt
 
 ## Contributing
 
-Contributions are welcome — new diagram types, import grammar support, examples, docs, and tooling. See [CONTRIBUTING.md](CONTRIBUTING.md) for the validation gates and workflows, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
+Contributions are welcome — new diagram types, examples, docs, and tooling. See [CONTRIBUTING.md](CONTRIBUTING.md) for the validation gates and workflows, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
 
 ---
 

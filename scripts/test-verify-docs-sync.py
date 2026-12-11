@@ -655,9 +655,6 @@ def check_heading_syntax(verify) -> None:
 SIZE_SURFACES = {
     "skills/diagram-design/SKILL.md": " · ",
     "README.md": " · ",
-    "commands/import-drawio.md": ", ",
-    "commands/import-mermaid.md": ", ",
-    "commands/import-excalidraw.md": ", ",
 }
 OUTPUT_SPEC = "skills/diagram-design/references/output-spec.md"
 LETTER_ROW = "| `print-letter-landscape` | `0 0 1056 816` |"
@@ -699,13 +696,13 @@ def check_size_preset_surfaces(verify) -> None:
             raise AssertionError(f"a new output-spec preset was not propagated: {errors}")
         spec.write_bytes(original)
 
-        command = root / "commands/import-mermaid.md"
-        original = mutate(command, "`fit`.", "`fit`, `print-a2-landscape`.")
+        skill = root / "skills/diagram-design/SKILL.md"
+        original = mutate(skill, "· `fit` |", "· `fit` · `print-a2-landscape` |")
         errors = run_checks(root, verify.check_size_preset_surfaces)
-        expected = [size_drift("commands/import-mermaid.md", "extra print-a2-landscape")]
+        expected = [size_drift("skills/diagram-design/SKILL.md", "extra print-a2-landscape")]
         if errors != expected:
             raise AssertionError(f"an unknown preset on a surface was not reported: {errors}")
-        command.write_bytes(original)
+        skill.write_bytes(original)
 
         readme = root / "README.md"
         original = mutate(readme, "`doc-inline` · `doc-wide`", "`doc-wide` · `doc-inline`")
@@ -1267,38 +1264,20 @@ From a repository checkout, run `python3 <repo-root>/scripts/verify-geometry.py 
         profile_reference = root / "skills/diagram-design/references/profiles.md"
         doctor_reference = root / "skills/diagram-design/references/doctor.md"
         export_reference = root / "skills/diagram-design/references/export.md"
-        drawio_reference = root / "skills/diagram-design/references/import-drawio.md"
-        mermaid_reference = root / "skills/diagram-design/references/import-mermaid.md"
-        excalidraw_reference = (
-            root / "skills/diagram-design/references/import-excalidraw.md"
-        )
         export_command = root / "commands/export-diagram.md"
-        drawio_command = root / "commands/import-drawio.md"
-        mermaid_command = root / "commands/import-mermaid.md"
-        excalidraw_command = root / "commands/import-excalidraw.md"
         profile_command = root / "commands/profile.md"
         doctor_command = root / "commands/doctor.md"
         export_prompt = root / "prompts/export-diagram.md"
-        mermaid_prompt = root / "prompts/import-mermaid.md"
-        excalidraw_prompt = root / "prompts/import-excalidraw.md"
         profile_prompt = root / "prompts/profile.md"
         doctor_prompt = root / "prompts/doctor.md"
         for path in (
             profile_reference,
             doctor_reference,
             export_reference,
-            drawio_reference,
-            mermaid_reference,
-            excalidraw_reference,
             export_command,
-            drawio_command,
-            mermaid_command,
-            excalidraw_command,
             profile_command,
             doctor_command,
             export_prompt,
-            mermaid_prompt,
-            excalidraw_prompt,
             profile_prompt,
             doctor_prompt,
         ):
@@ -1306,22 +1285,10 @@ From a repository checkout, run `python3 <repo-root>/scripts/verify-geometry.py 
         profile_reference.write_text("# Profiles\n", encoding="utf-8")
         doctor_reference.write_text("# Doctor\n", encoding="utf-8")
         export_reference.write_text("# Export\n", encoding="utf-8")
-        drawio_reference.write_text("# Draw.io\n", encoding="utf-8")
-        mermaid_reference.write_text("# Mermaid\n", encoding="utf-8")
-        excalidraw_reference.write_text("# Excalidraw\n", encoding="utf-8")
         export_command.write_text("Follow references/export.md.\n", encoding="utf-8")
-        drawio_command.write_text("Follow references/import-drawio.md.\n", encoding="utf-8")
-        mermaid_command.write_text("Follow references/import-mermaid.md.\n", encoding="utf-8")
-        excalidraw_command.write_text(
-            "Follow references/import-excalidraw.md.\n", encoding="utf-8"
-        )
         profile_command.write_text("Follow references/profiles.md.\n", encoding="utf-8")
         doctor_command.write_text("Follow references/doctor.md.\n", encoding="utf-8")
         export_prompt.write_text("Follow references/export.md.\n", encoding="utf-8")
-        mermaid_prompt.write_text("Follow references/import-mermaid.md.\n", encoding="utf-8")
-        excalidraw_prompt.write_text(
-            "Follow references/import-excalidraw.md.\n", encoding="utf-8"
-        )
         profile_prompt.write_text("Follow references/profiles.md.\n", encoding="utf-8")
         doctor_prompt.write_text("Follow references/doctor.md.\n", encoding="utf-8")
 
@@ -1435,24 +1402,13 @@ diagram-design/
         if errors != [expected]:
             raise AssertionError(f"missing Factory native path was not reported: {errors}")
 
-        counted = root / "commands"
-        counted.mkdir(parents=True, exist_ok=True)
-        drawio = counted / "import-drawio.md"
-        mermaid = counted / "import-mermaid.md"
-        excalidraw = counted / "import-excalidraw.md"
-        routed = "`--type` forces one of the visual types in SKILL.md \u00a73.\n"
-        for path in (drawio, mermaid, excalidraw):
-            path.write_text(routed, encoding="utf-8")
-
-        errors = []
-        verify.check_type_counts(errors, root)
-        if errors:
-            raise AssertionError(f"a command pointing at SKILL.md failed: {errors}")
-
-        # The stale wording the gate was written for, the same wording wrapped
-        # across the line the real commands wrap on, and the rewrites a later
-        # edit would reach for. Each is the only defect in the tree, so the gate
-        # has to report exactly one error.
+        # The import commands that first went stale (left at 27 while the
+        # selection table moved on) have been removed. README is the remaining
+        # count surface, so the phrasings they used are held against it.
+        readme_routed = (
+            "# Diagram Design\n\n"
+            "Every visual type ships in three static variants; see `SKILL.md` \u00a73.\n"
+        )
         for stale in (
             "`--type` forces one of the 27.\n",
             "`--type` forces one of the\n27 visual types.\n",
@@ -1461,7 +1417,7 @@ diagram-design/
             "The skill draws 28 supported visual diagram types.\n",
             "The skill supports 28 types of visual diagrams.\n",
         ):
-            mermaid.write_text(stale, encoding="utf-8")
+            readme.write_text(readme_routed + stale, encoding="utf-8")
             errors = []
             verify.check_type_counts(errors, root)
             if len(errors) != 1 or "hardcodes the visual-type count" not in errors[0]:
@@ -1469,16 +1425,13 @@ diagram-design/
                     f"a hardcoded count was not reported for {stale!r}: {errors}"
                 )
 
-        # Counts that are not the visual-type count must pass. A gate that
-        # rejects "accepts 2 file types" is one contributors route around, and
-        # both commands already carry unrelated numbers in their flag docs.
         for benign in (
             "`--type` accepts 2 file types.\n",
             "Produces 3 output types.\n",
             "`--detail=faithful` allows 24 nodes.\n",
             "Reads 2 types of visual file.\n",
         ):
-            mermaid.write_text(routed + benign, encoding="utf-8")
+            readme.write_text(readme_routed + benign, encoding="utf-8")
             errors = []
             verify.check_type_counts(errors, root)
             if errors:
@@ -1491,10 +1444,6 @@ diagram-design/
         # said 39 while the selection table shipped 40 — because nothing checked
         # it. It points at SKILL.md §3 instead, and the two phrasings the real
         # file used are covered so the wording cannot come back.
-        readme_routed = (
-            "# Diagram Design\n\n"
-            "Every visual type ships in three static variants; see `SKILL.md` §3.\n"
-        )
         readme.write_text(readme_routed, encoding="utf-8")
         errors = []
         verify.check_type_counts(errors, root)
@@ -1549,24 +1498,13 @@ diagram-design/
                     f"{errors}"
                 )
 
-        # A missing README is named rather than skipped, the way a missing
-        # command is.
+        # A missing README is named rather than skipped.
         readme.unlink()
         errors = []
         verify.check_type_counts(errors, root)
         if errors != ["type-count surface is missing: README.md"]:
             raise AssertionError(f"a missing README surface was not reported: {errors}")
         readme.write_text(readme_routed, encoding="utf-8")
-
-        # Restore the routed wording first: leaving a stale count behind lets
-        # this case pass on the wrong error and never names the missing surface.
-        mermaid.write_text(routed, encoding="utf-8")
-        drawio.unlink()
-        errors = []
-        verify.check_type_counts(errors, root)
-        expected = "type-count surface is missing: commands/import-drawio.md"
-        if errors != [expected]:
-            raise AssertionError(f"a missing command surface was not reported: {errors}")
 
         errors = []
         verify.check_high_level_reference(errors, HIGH_LEVEL_REFERENCE)

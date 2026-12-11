@@ -16,9 +16,6 @@
     "flowchart",
     "visualization",
     "editorial",
-    "drawio",
-    "mermaid",
-    "import",
     "animation",
     "semantic-patterns"
   ],
@@ -26,7 +23,7 @@
   "interface": {
     "displayName": "Diagram Design",
     "shortDescription": "Create editorial technical and product diagrams as standalone HTML.",
-    "longDescription": "Create branded architecture, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, Venn, pyramid/funnel, treemap, heatmap, bar, waterfall, line, Gantt and scatter charts, high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, deployment, dependency graph, UML class, story map, or database schema diagrams as standalone HTML/SVG/PNG. Redraw .drawio/.drawio.png/.drawio.svg, Mermaid .mmd, or Excalidraw .excalidraw sources at a chosen size/detail; onboard brand tokens from a website; add lifecycle phase maps, semantic patterns, callouts, accessible motion, or sketchy/hand-drawn styling.",
+    "longDescription": "Create branded architecture, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, Venn, pyramid/funnel, treemap, heatmap, bar, waterfall, line, Gantt and scatter charts, high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, deployment, dependency graph, UML class, story map, or database schema diagrams as standalone HTML/SVG/PNG. Onboard brand tokens from a website; add lifecycle phase maps, semantic patterns, callouts, accessible motion, or sketchy/hand-drawn styling.",
     "developerName": "Cathryn Lavery",
     "category": "Productivity",
     "capabilities": [
@@ -37,7 +34,7 @@
     "defaultPrompt": [
       "Make an architecture diagram of my app.",
       "Create a flowchart for this decision process.",
-      "Redraw this Mermaid diagram at the right size and detail level."
+      "Make a swimlane of who does what in our release process."
     ],
     "brandColor": "#b5523a"
   }
